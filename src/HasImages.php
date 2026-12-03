@@ -143,10 +143,14 @@ trait HasImages
     }
 
     /**
-     * @param iterable<int, \Zing\LaravelEloquentImages\Image|string>|\Illuminate\Contracts\Support\Arrayable<int, \Zing\LaravelEloquentImages\Image|string> $values
+     * @param iterable<int, \Zing\LaravelEloquentImages\Image|string>|\Illuminate\Contracts\Support\Arrayable<int, \Zing\LaravelEloquentImages\Image|string>|\Zing\LaravelEloquentImages\Image $values
      */
     protected static function parseImages(\Illuminate\Contracts\Support\Arrayable|iterable $values): Collection
     {
+        if ($values instanceof Image) {
+            return Collection::make([$values]);
+        }
+
         return Collection::make($values)->map(
             static fn (\Illuminate\Database\Eloquent\Model|string $value): Model => self::parseImage($value)
         );
